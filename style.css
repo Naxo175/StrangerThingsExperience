@@ -5,7 +5,6 @@
 }
 
 body {
-    /* Fond noir avec un très léger centre rougeâtre */
     background: radial-gradient(circle at center, rgb(7, 0, 49) 0%, #000000 70%);
     height: 100vh;
     display: flex;
@@ -17,7 +16,9 @@ body {
     position: relative;
 }
 
-/* Écran d'introduction */
+
+/* INTRO PANEL */
+
 #intro-overlay {
     position: fixed;
     top: 0;
@@ -28,8 +29,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 100; /* Toujours au-dessus */
-    transition: opacity 1.5s ease-out; /* Transition douce pour la disparition */
+    z-index: 100;
+    transition: opacity 1.5s ease-out;
 }
 
 .intro-content {
@@ -62,12 +63,15 @@ body {
 }
 
 /* Classe pour faire disparaître l'intro */
-.fade-out {
+.intro-fade-out {
     opacity: 0;
     pointer-events: none;
 }
 
-#upside-down-spores {
+
+/* MENU PANEL */
+
+#particles {
     position: absolute;
     top: 0;
     left: 0;
@@ -78,7 +82,7 @@ body {
     opacity: 0.7;
 }
 
-.container {
+.menu-container {
     z-index: 2;
     text-align: center;
     display: flex;
@@ -87,7 +91,6 @@ body {
     gap: 60px;
 }
 
-/* Style du Logo Image */
 .st-logo {
     width: 600px;
     max-width: 90vw;
@@ -95,59 +98,78 @@ body {
     filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.8));
     transform: scale(1);
 
-    /* J'ai passé la durée à 4s pour que le cycle de glitch soit moins répétitif */
-    animation: 
-        pulse-glow-img 5s ease-in-out forwards,
-        flicker-infinite 4s linear 5s infinite;
+    /*
+        1. Intro (5s)
+        2. Glitch (infini, commence après 5s)
+        3. Pulse (se répète toutes les 0.582s, infini, commence après 5s)
+    */
+    animation:
+        pulse-glow-img 3s ease-in-out forwards,
+        flicker-infinite 4s linear 4.1s infinite,
+        music-pulse 0.582s ease-in-out 4.1s infinite alternate;
 }
 
-/* 1ère animation : L'apparition dramatique (inchangée) */
 @keyframes pulse-glow-img {
-    0% { 
+    0% {
         filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.8));
         transform: scale(1);
         opacity: 0.8;
     }
-    100% { 
-        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 1)) 
-                drop-shadow(0 0 30px rgba(255, 0, 0, 0.8));
+
+    100% {
+        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 1)) drop-shadow(0 0 30px rgba(255, 0, 0, 0.8));
         transform: scale(1.3);
         opacity: 1;
     }
 }
 
-/* 2ème animation : Le "True Neon Glitch" */
 @keyframes flicker-infinite {
-    /* ÉTAT STABLE : Intensité nominale */
-    0%, 18%, 22%, 26%, 53%, 57%, 80%, 100% {
-        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 1)) 
-                drop-shadow(0 0 30px rgba(255, 0, 0, 0.7));
+
+    /* Intensité normale */
+    0%,
+    18%,
+    22%,
+    26%,
+    53%,
+    57%,
+    80%,
+    100% {
+        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 1)) drop-shadow(0 0 30px rgba(255, 0, 0, 0.7));
         opacity: 1;
     }
 
-    /* MICRO-VIBRATIONS : Le néon "tremble" mais reste bien allumé */
-    20%, 24%, 55% {
-        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) 
-                drop-shadow(0 0 20px rgba(255, 0, 0, 0.4));
-        opacity: 0.85; /* On ne descend plus à 0.3 */
+    /* Tremblements légers */
+    20%,
+    24%,
+    55% {
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 0, 0, 0.4));
+        opacity: 0.85;
     }
 
-    /* SURTENSION : Un petit pic d'éclat soudain */
-    21%, 54% {
-        filter: drop-shadow(0 0 25px rgba(255, 0, 0, 1)) 
-                drop-shadow(0 0 45px rgba(255, 0, 0, 0.9));
+    /* Gros tremblements */
+    21%,
+    54% {
+        filter: drop-shadow(0 0 25px rgba(255, 0, 0, 1)) drop-shadow(0 0 45px rgba(255, 0, 0, 0.9));
         opacity: 1;
     }
 
-    /* OSCILLATION LENTE : L'effet de souffle du Monde à l'Envers */
+    /* Tremblements lents */
     70% {
-        filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1)) 
-                drop-shadow(0 0 40px rgba(255, 0, 0, 0.8));
+        filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1)) drop-shadow(0 0 40px rgba(255, 0, 0, 0.8));
         opacity: 1;
     }
 }
 
-/* Style du Bouton (Vibe terminal informatique années 80) */
+@keyframes music-pulse {
+    0% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1.35);
+    }
+}
+
 #start-btn {
     background: transparent;
     color: #ff0000;
@@ -172,14 +194,180 @@ body {
     text-shadow: none;
 }
 
-/* Effet d'éclair ajouté par le JavaScript */
+/* A refaire */
 .flash-effect {
     animation: thunder 0.4s ease-out;
 }
 
 @keyframes thunder {
-    0% { background-color: #fff; }
-    10% { background-color: #000; }
-    20% { background-color: #fff; }
-    100% { background-color: #000; }
+    0% {
+        background-color: #fff;
+    }
+
+    10% {
+        background-color: #000;
+    }
+
+    20% {
+        background-color: #fff;
+    }
+
+    100% {
+        background-color: #000;
+    }
+}
+
+
+/* Transitions de menu */
+
+#hero-section {
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1), opacity 1s;
+}
+
+/* État quand on clique sur Démarrer */
+.shift-up {
+    transform: translateY(-120vh);
+    opacity: 0;
+}
+
+/* Le Menu Principal */
+#main-menu {
+    position: absolute;
+    top: 100vh;
+    /* Commence en dehors de l'écran, en bas */
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+    z-index: 5;
+}
+
+/* Faire monter le menu */
+#main-menu.visible {
+    transform: translateY(-100vh);
+}
+
+/* --- LA GRILLE ET LES ITEMS --- */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.menu-item {
+    background: #000;
+    border: 2px solid #ff0000;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+}
+
+.menu-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.item-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    /* Ratio 16:9 forcé */
+    background-size: cover;
+    background-position: center;
+    border-bottom: 2px solid #ff0000;
+}
+
+.item-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.item-content h3 {
+    color: #ff0000;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.item-content p {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: auto;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.quiz-image-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid #ff0000;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+.quiz-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.quiz-question-text {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 15px;
+}
+
+.quiz-answer-btn {
+    background: rgba(255, 0, 0, 0.05);
+    border: 1px solid #ff0000;
+    color: #fff;
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.quiz-answer-btn:hover {
+    background: rgba(255, 0, 0, 0.2);
+    transform: translateX(10px);
+}
+
+/* Couleurs des réponses */
+.quiz-answer-btn.correct {
+    background: #00ff0033;
+    border-color: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.quiz-answer-btn.wrong {
+    background: #ff000033;
+    border-color: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
 }
