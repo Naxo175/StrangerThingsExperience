@@ -2,59 +2,103 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stranger Things - Expérience</title>
+    <title>Stranger Things Experience</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-
     <div id="intro-overlay">
         <div class="intro-content">
-            <img src="casque.png" style="width: 200px;">
-            <p>Cette expérience est meilleure avec des écouteurs.</p>
-            <button id="ready-btn">Prêt</button>
+            <p class="intro-text">CETTE EXPÉRIENCE EST OPTIMISÉE AVEC DES ÉCOUTEURS</p>
+            <button id="ready-btn" class="st-btn-main">JE SUIS PRÊT</button>
         </div>
     </div>
-
-    <div class="menu-container" id="hero-section">
-        <img src="logo.png" class="st-logo">
-        <button id="start-btn">Démarrer l'expérience</button>
-    </div>
-
-    <section id="main-menu" class="hidden">
-        <div class="grid-container">
-            <div class="menu-item">
-                <div class="item-image" style="background-image: url('image1.jpg');"></div>
-                <div class="item-content">
-                    <h3>Chapitre Un</h3>
-                    <p>La disparition de Will Byers. Une nuit qui va tout changer à Hawkins.</p>
-                </div>
-            </div>
-            <div class="menu-item">
-                <div class="item-image" style="background-image: url('image2.jpg');"></div>
-                <div class="item-content">
-                    <h3>Le Monde à l'Envers</h3>
-                    <p>Oserez-vous franchir le portail vers une dimension de cauchemar ?</p>
-                </div>
-            </div>
-            <div class="menu-item">
-                <div class="item-image" style="background-image: url('image3.jpg');"></div>
-                <div class="item-content">
-                    <h3>Onze</h3>
-                    <p>Une rencontre mystérieuse avec des pouvoirs dépassant l'imagination.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <canvas id="particles"></canvas>
 
     <audio id="menu-music" src="menu_music.mp3" loop></audio>
 
-    <script src="quizManager.js"></script>
+    <main id="game-container">
+        <canvas id="upside-down-canvas"></canvas>
+
+        <div id="game-screen">
+            <img class="st-logo" src="logo.png">
+            <button id="start-btn" class="st-btn-main">DÉMARRER L'EXPÉRIENCE</button>
+        </div>
+    </main>
+
+    <script src="quizModule.js"></script>
+    <script src="linkModule.js"></script>
     <script src="levels.js"></script>
-    
+    <script src="gameEngine.js"></script>
+
+    <script src="particles.js"></script>
     <script src="script.js"></script>
+
+    
+    <style>
+        
+
+        /* Zone du milieu */
+        
+
+        .link-pair-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 10px;
+            cursor: pointer; /* Indique que c'est cliquable */
+            transition: transform 0.2s;
+        }
+
+        .link-pair-row:hover {
+            transform: scale(0.95); /* Effet de clic/rétractation */
+        }
+
+        .link-pair-row:hover .link-item.used {
+            border-color: #ffffff;
+            background: rgba(255, 0, 0, 0.4);
+            text-decoration: line-through; /* Optionnel : barre le texte pour l'effet "supprimer" */
+        }
+
+        /* Optionnel : ajouter une petite croix ou une consigne discrète */
+        .link-central-zone::before {
+            content: "Couples formés (cliquez pour défaire)";
+            display: block;
+            font-size: 0.7rem;
+            color: #888;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .link-item {
+            padding: 12px;
+            border: 1px solid #ff0000;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .link-item.selected {
+            background: rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        .link-item.hidden {
+            visibility: hidden; /* Garde l'espace mais cache l'élément */
+            pointer-events: none;
+        }
+
+        .link-item.used {
+            cursor: default;
+            border-style: double;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </body>
 </html>

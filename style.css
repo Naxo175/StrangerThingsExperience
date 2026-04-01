@@ -1,102 +1,160 @@
+/* --- VARIABLES --- */
+:root {
+    --st-red: #ff0000;
+    --st-red-low: rgba(255, 0, 0, 0.2);
+    --st-black: #050505;
+    --st-font-retro: 'Courier New', Courier, monospace;
+}
+
+
+/* --- STRUCTURE PRINCIPALE --- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    background: radial-gradient(circle at center, rgb(7, 0, 49) 0%, #000000 70%);
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#game-container {
+    width: 100vw;
     height: 100vh;
+    /* Bleu très sombre vers un bleu électrique au centre */
+    background: radial-gradient(circle at center, #030033 0%, #00050a 50%); 
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    font-family: 'Cinzel', serif;
-    color: #fff;
-    position: relative;
 }
 
-
-/* INTRO PANEL */
-
-#intro-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    transition: opacity 1.5s ease-out;
-}
-
-.intro-content {
-    text-align: center;
-    font-family: 'Courier New', Courier, monospace;
-    color: #888;
-}
-
-.intro-content p {
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-}
-
-#ready-btn {
-    background: transparent;
-    border: 1px solid #444;
-    color: #888;
-    padding: 10px 30px;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: all 0.3s;
-}
-
-#ready-btn:hover {
-    color: #fff;
-    border-color: #fff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-}
-
-/* Classe pour faire disparaître l'intro */
-.intro-fade-out {
-    opacity: 0;
-    pointer-events: none;
-}
-
-
-/* MENU PANEL */
-
-#particles {
+#upside-down-canvas {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.7;
+    z-index: 1; /* Derrière le game-screen qui est à z-index 10 */
+    pointer-events: none; /* Pour ne pas bloquer les clics sur les boutons */
 }
 
-.menu-container {
-    z-index: 2;
-    text-align: center;
+#game-screen {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    padding: 40px;
+    /* On retire le fond, la bordure et l'ombre */
+    background: transparent; 
+    border: none;
+    box-shadow: none;
+    
+    position: relative;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 60px;
+    justify-content: center;
 }
 
+/* Effet de scanline (vieux moniteur) optionnel */
+#game-screen::after {
+    content: " ";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+
+/* --- TYPOGRAPHIE GLOBALE --- */
+h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--st-red);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px var(--st-red);
+}
+
+
+/* --- BOUTONS GÉNÉRIQUES (START/RETRY) --- */
+.st-btn-main {
+    background: transparent;
+    color: var(--st-red);
+    border: 2px solid var(--st-red);
+    padding: 25px 50px;
+    margin-top: 50px;
+    font-family: var(--st-font-retro);
+    font-weight: bold;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.st-btn-main:hover {
+    background: var(--st-red);
+    color: white;
+    box-shadow: 0 0 20px var(--st-red);
+    transform: scale(1.05);
+}
+
+
+/* --- ÉCRAN D'INTRO --- */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000; /* Noir total */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Toujours au-dessus du reste */
+    transition: opacity 1s ease, visibility 1s;
+}
+
+.intro-content {
+    text-align: center;
+}
+
+.intro-text {
+    color: #fff;
+    font-family: var(--st-font-retro);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Classe pour faire disparaître l'écran */
+.intro-fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* --- MENU PRINCIPAL --- */
 .st-logo {
     width: 600px;
     max-width: 90vw;
     height: auto;
     filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.8));
-    transform: scale(1);
+    opacity: 0;
+    transition: opacity 1s ease;    
+}
+
+.st-logo.animate {
+    opacity: 1;
 
     /*
         1. Intro (5s)
@@ -105,8 +163,8 @@ body {
     */
     animation:
         pulse-glow-img 3s ease-in-out forwards,
-        flicker-infinite 4s linear 4.1s infinite,
-        music-pulse 0.582s ease-in-out 4.1s infinite alternate;
+        flicker-infinite 4s linear 2.8s infinite,
+        music-pulse 0.582s ease-in-out 2.8s infinite alternate;
 }
 
 @keyframes pulse-glow-img {
@@ -170,204 +228,180 @@ body {
     }
 }
 
-#start-btn {
-    background: transparent;
-    color: #ff0000;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.2rem;
-    font-weight: bold;
-    padding: 15px 40px;
-    border: 2px solid #ff0000;
-    border-radius: 4px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2) inset, 0 0 15px rgba(255, 0, 0, 0.2);
-}
 
-#start-btn:hover {
-    color: #000;
-    background: #ff0000;
-    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.6);
-    border-color: #ff0000;
-    text-shadow: none;
-}
+/* --- MODULE : QUIZ --- */
 
-/* A refaire */
-.flash-effect {
-    animation: thunder 0.4s ease-out;
-}
-
-@keyframes thunder {
-    0% {
-        background-color: #fff;
-    }
-
-    10% {
-        background-color: #000;
-    }
-
-    20% {
-        background-color: #fff;
-    }
-
-    100% {
-        background-color: #000;
-    }
-}
-
-
-/* Transitions de menu */
-
-#hero-section {
-    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1), opacity 1s;
-}
-
-/* État quand on clique sur Démarrer */
-.shift-up {
-    transform: translateY(-120vh);
-    opacity: 0;
-}
-
-/* Le Menu Principal */
-#main-menu {
-    position: absolute;
-    top: 100vh;
-    /* Commence en dehors de l'écran, en bas */
-    left: 0;
-    width: 100%;
-    height: 100vh;
+.quiz-box {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
-    z-index: 5;
-}
-
-/* Faire monter le menu */
-#main-menu.visible {
-    transform: translateY(-100vh);
-}
-
-/* --- LA GRILLE ET LES ITEMS --- */
-
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    width: 90%;
-    max-width: 1200px;
-}
-
-.menu-item {
-    background: #000;
-    border: 2px solid #ff0000;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
-}
-
-.menu-item:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
-    cursor: pointer;
-}
-
-.item-image {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    /* Ratio 16:9 forcé */
-    background-size: cover;
-    background-position: center;
-    border-bottom: 2px solid #ff0000;
-}
-
-.item-content {
-    padding: 20px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.item-content h3 {
-    color: #ff0000;
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-}
-
-.item-content p {
-    color: #ccc;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    font-family: 'Courier New', Courier, monospace;
-}
-
-.quiz-container {
-    max-width: 800px;
-    margin: auto;
-    animation: fadeIn 0.5s ease-out;
-}
-
-.quiz-image-frame {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 2px solid #ff0000;
-    margin-bottom: 20px;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
-}
-
-.quiz-image {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-}
-
-.quiz-question-text {
-    font-size: 1.5rem;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    animation: fadeIn 0.8s ease-out;
 }
 
 .quiz-options {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 15px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
 }
 
-.quiz-answer-btn {
-    background: rgba(255, 0, 0, 0.05);
-    border: 1px solid #ff0000;
-    color: #fff;
-    padding: 15px;
+/* Boutons de réponse spécifique au quiz */
+.quiz-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--st-red-low);
+    color: #ccc;
+    padding: 20px;
     text-align: left;
+    font-family: var(--st-font-retro);
+    font-size: 1.1rem;
     cursor: pointer;
-    font-family: 'Courier New', monospace;
-    transition: all 0.2s;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-btn:hover {
+    border-color: var(--st-red);
+    color: white;
+    background: rgba(255, 0, 0, 0.05);
+    padding-left: 30px; /* Petit effet de décalage au survol */
+}
+
+/* États de réponse */
+.quiz-btn.correct {
+    background: rgba(0, 255, 0, 0.2) !important;
+    border-color: #00ff00 !important;
+    color: #00ff00;
+}
+
+.quiz-btn.wrong {
+    background: rgba(255, 0, 0, 0.2) !important;
+    border-color: var(--st-red) !important;
+    color: var(--st-red);
+}
+
+
+/* --- MODULE : LINK (Version Combinée) --- */
+
+.link-main-wrapper {
     display: flex;
-    align-items: center;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 30px 0;
+    min-height: 300px;
 }
 
-.quiz-answer-btn:hover {
-    background: rgba(255, 0, 0, 0.2);
-    transform: translateX(10px);
+.link-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    max-width: 200px;
 }
 
-/* Couleurs des réponses */
-.quiz-answer-btn.correct {
-    background: #00ff0033;
-    border-color: #00ff00;
-    box-shadow: 0 0 10px #00ff00;
+/* Zone centrale des couples */
+.link-central-zone {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 20px;
+    min-width: 300px;
+    max-width: 420px;
+    border-left: 1px dashed var(--st-red-low);
+    border-right: 1px dashed var(--st-red-low);
 }
 
-.quiz-answer-btn.wrong {
-    background: #ff000033;
-    border-color: #ff0000;
-    box-shadow: 0 0 10px #ff0000;
+.link-central-zone::before {
+    content: "Couples formés (cliquez pour défaire)";
+    display: block;
+    font-size: 0.7rem;
+    color: #888;
+    text-align: center;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-family: var(--st-font-retro);
+}
+
+/* Éléments (Boîtes) */
+.link-item {
+    margin: 20px;
+    background: var(--st-black);
+    border: 1px solid #333;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    font-family: var(--st-font-retro);
+    transition: all 0.3s ease;
+}
+
+.link-item:hover {
+    border-color: var(--st-red);
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.link-item.selected {
+    background: var(--st-red-low);
+    border-color: var(--st-red);
+    box-shadow: inset 0 0 10px var(--st-red), 0 0 10px var(--st-red);
+}
+
+.link-item.hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+.link-item.used {
+    margin: 0px;
+    cursor: default;
+    border-style: double;
+    background: var(--st-red-low);
+    border-color: var(--st-red);
+}
+
+/* Rangées de couples au centre */
+.link-pair-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    animation: slideIn 0.3s ease-out;
+    transition: transform 0.2s;
+}
+
+.link-pair-row:hover {
+    transform: scale(0.95);
+}
+
+.link-pair-row:hover .link-item.used {
+    border-color: #ffffff;
+    background: rgba(255, 0, 0, 0.4);
+    text-decoration: line-through;
+}
+
+/* .link-pair-row .link-item {
+} */
+
+/* Animation */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- ANIMATIONS COMMUNES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
 }

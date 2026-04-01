@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things - Expérience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <img src="casque.png" style="width: 200px;">
+            <p>Cette expérience est meilleure avec des écouteurs.</p>
+            <button id="ready-btn">Prêt</button>
+        </div>
+    </div>
+
+    <div class="menu-container" id="hero-section">
+        <img src="logo.png" class="st-logo">
+        <button id="start-btn">Démarrer l'expérience</button>
+    </div>
+
+    <section id="main-menu" class="hidden">
+        <div class="grid-container">
+            <div class="menu-item">
+                <div class="item-image" style="background-image: url('image1.jpg');"></div>
+                <div class="item-content">
+                    <h3>Chapitre Un</h3>
+                    <p>La disparition de Will Byers. Une nuit qui va tout changer à Hawkins.</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-image" style="background-image: url('image2.jpg');"></div>
+                <div class="item-content">
+                    <h3>Le Monde à l'Envers</h3>
+                    <p>Oserez-vous franchir le portail vers une dimension de cauchemar ?</p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-image" style="background-image: url('image3.jpg');"></div>
+                <div class="item-content">
+                    <h3>Onze</h3>
+                    <p>Une rencontre mystérieuse avec des pouvoirs dépassant l'imagination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <canvas id="particles"></canvas>
+
+    <audio id="menu-music" src="menu_music.mp3" loop></audio>
+
+    <script src="quizManager.js"></script>
+    <script src="levels.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
