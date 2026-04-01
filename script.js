@@ -22,8 +22,6 @@ const numberOfParticles = 120;
 // --- LOGIQUE D'INTRODUCTION (Écran "Prêt") ---
 readyBtn.addEventListener('click', () => {
     // Gestion du son
-    if(themeMusic) print("HEY")
-        else print("hooo");
     themeMusic.play();
     themeMusic.volume = 0.5;
 
