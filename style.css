@@ -229,6 +229,73 @@ h2 {
 }
 
 
+/* --- SELECTEUR DE NIVEAUX --- */
+.game-step {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-step.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+/* La Grille */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1000px;
+    margin-top: 20px;
+}
+
+/* La Carte de Niveau */
+.level-card {
+    border: 1px solid var(--st-red-low);
+    background: rgba(0, 0, 0, 0.8);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.level-card:hover {
+    border-color: var(--st-red);
+    box-shadow: 0 0 15px var(--st-red-low);
+    transform: translateY(-5px);
+}
+
+.level-img {
+    width: 100%;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--st-red-low);
+}
+
+.level-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.level-info h3 {
+    color: var(--st-red);
+    font-family: var(--st-font-retro);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.level-info p {
+    color: #ccc;
+    font-size: 0.85rem;
+    font-family: var(--st-font-retro);
+}
+
+
 /* --- MODULE : QUIZ --- */
 
 .quiz-box {
@@ -245,6 +312,10 @@ h2 {
     width: 100%;
     max-width: 600px;
     margin-top: 20px;
+}
+
+.quiz-img {
+    width: 600px;
 }
 
 /* Boutons de réponse spécifique au quiz */
@@ -313,17 +384,6 @@ h2 {
     max-width: 420px;
     border-left: 1px dashed var(--st-red-low);
     border-right: 1px dashed var(--st-red-low);
-}
-
-.link-central-zone::before {
-    content: "Couples formés (cliquez pour défaire)";
-    display: block;
-    font-size: 0.7rem;
-    color: #888;
-    text-align: center;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    font-family: var(--st-font-retro);
 }
 
 /* Éléments (Boîtes) */

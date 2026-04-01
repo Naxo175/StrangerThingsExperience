@@ -2,7 +2,7 @@ class LinkModule {
     constructor(config, onComplete) {
         this.config = config;
         this.onComplete = onComplete;
-        this.container = document.getElementById('game-screen');
+        this.container = document.getElementById('level-container');
         this.selection = { left: null, right: null };
         this.userLinks = []; 
     }
