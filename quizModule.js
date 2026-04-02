@@ -1,7 +1,8 @@
 class QuizModule {
-    constructor(config, onComplete) {
+    constructor(config, onComplete, onError) {
         this.config = config; // Questions, images, etc.
         this.onComplete = onComplete; // Fonction à appeler quand le jeu est fini
+        this.onError = onError;
         this.currentIndex = 0;
         this.container = document.getElementById('level-container');
     }
@@ -36,7 +37,7 @@ class QuizModule {
                 this.onComplete(); // Fin du module
             }
         } else {
-            alert("Bah non mdr");
+            this.onError();
         }
     }
 }

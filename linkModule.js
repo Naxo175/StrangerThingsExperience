@@ -1,7 +1,8 @@
 class LinkModule {
-    constructor(config, onComplete) {
+    constructor(config, onComplete, onError) {
         this.config = config;
         this.onComplete = onComplete;
+        this.onError = onError;
         this.container = document.getElementById('level-container');
         this.selection = { left: null, right: null };
         this.userLinks = []; 
@@ -90,8 +91,7 @@ class LinkModule {
         if (isCorrect) {
             this.onComplete();
         } else {
-            alert("Certaines liaisons sont incorrectes. Vérifiez vos couples !");
-            // On ne reset plus tout automatiquement, on laisse l'utilisateur corriger lui-même
+            this.onError();
         }
     }
 }
