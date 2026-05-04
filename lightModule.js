@@ -1,10 +1,10 @@
 class LightModule {
     constructor(config, onComplete, onError) {
-        this.config = config; // { word: "RUN", speed: 800, alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" }
+        this.config = config;
         this.onComplete = onComplete;
         this.onError = onError;
-        this.container = null;
-        this.isDisplaying = true; // Empêche de taper pendant que les lumières clignotent
+        this.container = document.getElementById('level-container');
+        this.isDisplaying = true;
     }
 
     init() {

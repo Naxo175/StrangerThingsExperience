@@ -7,6 +7,68 @@
 }
 
 
+/* --- TYPOGRAPHIE GLOBALE --- */
+h2 {
+    font-family: var(--st-font-retro);
+    font-size: 50px;
+    color: var(--st-red);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px var(--st-red);
+}
+
+
+/* --- ANIMATIONS COMMUNES --- */
+.fade-in {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.shake {
+    animation: shakeAnim 0.5s;
+}
+
+@keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+
+/* --- BOUTONS GÉNÉRIQUES (START/RETRY) --- */
+.st-btn-main {
+    background: transparent;
+    color: var(--st-red);
+    border: 2px solid var(--st-red);
+    padding: 25px 50px;
+    margin-top: 50px;
+    font-family: var(--st-font-retro);
+    font-weight: bold;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.st-btn-main:hover {
+    background: var(--st-red);
+    color: white;
+    box-shadow: 0 0 20px var(--st-red);
+    transform: scale(1.05);
+}
+
+
 /* --- STRUCTURE PRINCIPALE --- */
 * {
     margin: 0;
@@ -71,39 +133,9 @@ html, body {
     z-index: 20;
 }
 
-
-/* --- TYPOGRAPHIE GLOBALE --- */
-h2 {
-    font-family: 'Cinzel', serif;
-    color: var(--st-red);
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    text-align: center;
-    margin-bottom: 30px;
-    text-shadow: 0 0 10px var(--st-red);
-}
-
-
-/* --- BOUTONS GÉNÉRIQUES (START/RETRY) --- */
-.st-btn-main {
-    background: transparent;
-    color: var(--st-red);
-    border: 2px solid var(--st-red);
-    padding: 25px 50px;
-    margin-top: 50px;
-    font-family: var(--st-font-retro);
-    font-weight: bold;
-    font-size: 30px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-}
-
-.st-btn-main:hover {
-    background: var(--st-red);
-    color: white;
-    box-shadow: 0 0 20px var(--st-red);
-    transform: scale(1.05);
+.level-finished {
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -161,9 +193,9 @@ h2 {
         3. Pulse (se répète toutes les 0.582s, infini, commence après 5s)
     */
     animation:
-        pulse-glow-img 3s ease-in-out forwards,
-        flicker-infinite 4s linear 2.8s infinite,
-        music-pulse 0.582s ease-in-out 2.8s infinite alternate;
+        pulse-glow-img 2s ease-in-out forwards,
+        flicker-infinite 4s linear 2.7s infinite,
+        music-pulse 0.582s ease-in-out 2.7s infinite alternate;
 }
 
 @keyframes pulse-glow-img {
@@ -345,7 +377,7 @@ h2 {
 /* --- COMPTEUR DE VIES --- */
 .lives-counter {
     position: absolute;
-    top: 10px;
+    bottom: 30px;
     right: 20px;
     font-size: 50px;
 }
@@ -464,6 +496,11 @@ h2 {
 
 
 /* --- MODULE : LINK --- */
+.link-game {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
 
 .link-main-wrapper {
     display: flex;
@@ -497,13 +534,15 @@ h2 {
 
 /* Éléments (Boîtes) */
 .link-item {
+    padding: 15px;
     margin: 20px;
     background: var(--st-black);
-    border: 1px solid #333;
+    border: 2px solid #333;
     color: white;
     text-align: center;
     cursor: pointer;
     font-family: var(--st-font-retro);
+    font-size: 20px;
     transition: all 0.3s ease;
 }
 
@@ -540,7 +579,7 @@ h2 {
     gap: 8px;
     cursor: pointer;
     margin-bottom: 5px;
-    animation: slideIn 0.3s ease-out;
+    animation: slideIn 0.3s ease-in-out;
     transition: transform 0.2s;
 }
 
@@ -754,27 +793,41 @@ h2 {
 }
 
 
-/* --- ANIMATIONS COMMUNES --- */
-.fade-in {
-    animation: fadeIn 0.5s;
+/* --- MODULE : SPOT --- */
+.spot-images-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.spot-img-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    cursor: crosshair;
+    border: 2px solid #333;
 }
 
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
+.spot-img-wrapper img {
+    width: 100%;
+    display: block;
+    user-select: none;
 }
 
-.shake {
-    animation: shakeAnim 0.5s;
+.spot-marker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--st-red);
+    border-radius: 50%;
+    transform: translate(-50%, -50%); /* Centrer le cercle sur le clic */
+    pointer-events: none;
+    animation: marker-pop 0.3s ease-out;
 }
 
-@keyframes shakeAnim {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-10px); }
-    40%, 80% { transform: translateX(10px); }
+@keyframes marker-pop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }

@@ -1,407 +1,181 @@
 const LEVELS_CONFIG = [
     {
         name: "Chapitre 1",
-        description: "Les personnages",
-        thumbnail: "img/thumb_ch1.png",
+        description: "La disparition de Will Byers",
+        thumbnail: "img/level1/thumbnail.png",
         steps:
         [
             {
-                type: 'light',
+                type: "quiz",
                 data:
                 {
-                    word: "RUN",
-                    speed: 500,
-                    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                },
-                info:
-                {
-                    title: "Les guirlandes de Joyce",
-                    text: "Dans l'épisode 2, Joyce Byers installe des guirlandes dans toute sa maison pour communiquer avec son fils Will.",
-                    image: "img/alphabet_wall.png"
+                    question: "À quel jeu Mike, Will, Lucas et Dustin jouent-ils dans le sous-sol ?",
+                    image: "img/level1/quiz1.png",
+                    answers: ["Monopoly", "Donjons & Dragons", "Risk"],
+                    correct: 1
                 }
             },
             {
-                type: 'quiz',
+                type: "spot",
                 data:
                 {
-                    questions:
+                    title: "Will part se cacher dans la cabane. Trouve les 2 différences.",
+                    originalImage: "img/level1/spot_original.png",
+                    editedImage: "img/level1/spot_edited.png",
+                    differences:
                     [
-                        {
-                            question: "Qui est-ce ?",
-                            image: "img/dustin.jpg",
-                            answers: ["Will", "Dustin", "Un Demogorgon"],
-                            correct: 1
-                        }
-                    ]
-                },
-                info:
-                {
-                    title: "Dustin Henderson",
-                    text: "Dustin est le scientifique du groupe des enfants.",
-                    image: "img/dustin.jpg"
-                }
-            },
-            {
-                type: 'list',
-                data:
-                {
-                    title: "Trouver tout le groupe des enfants",
-                    answers: ["Mike", "Dustin", "Lucas", "Will", "Eleven"]
-                },
-                info:
-                {
-                    title: "Le saviez-vous ?",
-                    text: "Dustin Henderson est le diplomate du groupe. Son lien avec le Dart (un jeune Demodog) a été crucial lors de la saison 2.",
-                    image: "img/dustin.jpg" // Optionnel
-                }
-            },
-            {
-                type: 'quiz',
-                data:
-                {
-                    questions:
-                    [
-                        {
-                            question: "Qui est-ce ?",
-                            image: "img/hopper.png",
-                            answers: ["Joyce Byers", "Murray Bauman", "Hopper"],
-                            correct: 2
-                        }
+                        { x: 60, y: 73.5, radius: 5 }, // Position en % et rayon de tolérance
+                        { x: 12.8, y: 46.2, radius: 10 }
                     ]
                 }
             },
             {
-                type: 'link',
+                type: "truefalse",
                 data:
                 {
-                    question: "Former les couples.",
-                    left: ["Mike", "Nancy", "Joyce"],
-                    right: ["Jonathan", "Hopper", "Onze"],
-                    pairs:
-                    {
-                        "Mike": "Onze",
-                        "Nancy": "Jonathan",
-                        "Joyce": "Hopper"
-                    }
-                },
-                info:
+                    question: "Le lendemain, Joyce Byers appelle-t-elle Karen Wheeler pour savoir si Will a dormi là-bas ?",
+                    image: "img/level1/truefalse.png",
+                    correct: true
+                }
+            },
+            {
+                type: "list",
+                data:
                 {
-                    title: "Le saviez-vous ?",
-                    text: "Dustin Henderson est le diplomate du groupe. Son lien avec le Dart (un jeune Demodog) a été crucial lors de la saison 2.",
-                    image: "img/dustin.jpg" // Optionnel
+                    title: "Citer tout le groupe des enfants.",
+                    answers: ["Mike", "Will", "Dustin", "Lucas"]
+                }
+            },
+            {
+                type:"quiz",
+                data:
+                {
+                    question: "Quel personnage Eleven va-t-elle rencontrer en premier ?",
+                    image: "img/level1/quiz2.png",
+                    answers: ["Benny", "Mike", "Hopper"],
+                    correct: 0
                 }
             }
         ]
     },
     {
         name: "Chapitre 2",
-        description: "L'Upside Down",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
+        description: "Le barjot de Maple Street",
+        thumbnail: "img/level2/thumbnail.png",
+        steps:
+        [
             {
-                type: 'light',
+                type: "truefalse",
                 data:
                 {
-                    word: "hjjelsj",
-                    speed: 300,
-                    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                    question: "En construction. Mettre vrai.",
+                    image: "img/level2/lab_escape.png",
+                    correct: true
+                }
+            }
+        ]
+    },
+    {
+        name: "Stranger Things 1",
+        description: "Toute la saison 1",
+        thumbnail: "img/level3/thumbnail.png",
+        steps:
+        [
+            {
+                type: "quiz",
+                data:
+                {
+                    question: "Qu'est-ce qui s'échappe du Laboratoire d'Hawkins lors de la toute première scène ?",
+                    image: "img/level3/lab_inside.png",
+                    answers: ["Un agent Russe", "Le Demogorgon", "Eleven"],
+                    correct: 1
                 }
             },
             {
-                type: 'truefalse',
+                type: "list",
                 data:
                 {
-                    question: "Eleven a-t-elle ouvert le portail en 1983 ?",
-                    image: "img/eleven_portal.png",
+                    title: "Citer les 4 membres originaux du groupe des enfants.",
+                    answers: ["Mike", "Will", "Dustin", "Lucas"]
+                }
+            },
+            {
+                type: "truefalse",
+                data:
+                {
+                    question: "Les garçons trouvent-ils Eleven près de l'endroit où le vélo de Will a été abandonné ?",
+                    image: "img/level3/eleven_forest.png",
                     correct: true
                 }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 3",
-        description: "L'eee Down",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
+            },
             {
-                type: 'truefalse',
+                type: "spot",
                 data:
                 {
-                    question: "Eleven a-t-elle ouvert le portail en 1983 ?",
-                    image: "img/casque.png",
+                    title: "Trouve les 3 différences.",
+                    originalImage: "img/level3/pool_normal.png",
+                    editedImage: "img/level3/pool_upsidedown.png",
+                    differences: [
+                        { x: 94.7, y: 39.5, radius: 5 },
+                        { x: 39.4, y: 37.1, radius: 4 }
+                    ]
+                }
+            },
+            {
+                type: "light",
+                data:
+                {
+                    word: "RUN",
+                    speed: 400,
+                    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                },
+                info:
+                {
+                    title: "Le mur de Joyce",
+                    text: "Will utilise les lumières pour prévenir sa mère du danger imminent."
+                }
+            },
+            {
+                type: "link",
+                data:
+                {
+                    question: "Relier chaque personnage à son lien avec le Laboratoire.",
+                    left: ["011", "Terry Ives", "Dr. Brenner"],
+                    right: ["Sujet principal", "Mère biologique", "Le 'Papa'"],
+                    pairs: {
+                        "011": "Sujet principal",
+                        "Terry Ives": "Mère biologique",
+                        "Dr. Brenner": "Le Papa"
+                    }
+                }
+            },
+            {
+                type: "quiz",
+                data:
+                {
+                    question: "Quelle est la couleur de la robe que Mike donne à Eleven pour la déguiser ?",
+                    image: "img/level3/eleven_dress.png",
+                    answers: ["Bleu ciel", "Rose", "Jaune"],
+                    correct: 1
+                }
+            },
+            {
+                type: "quiz",
+                data:
+                {
+                    question: "Comment Eleven parvient-elle à vaincre le Demogorgon au collège ?",
+                    image: "img/level3/school_battle.png",
+                    answers: ["Avec un lance-pierre", "En utilisant la télékinésie", "En l'enfermant dans une cage"],
+                    correct: 1
+                }
+            },
+            {
+                type: "truefalse",
+                data:
+                {
+                    question: "À la fin de la saison, voit-on Will recracher une limace dans le lavabo ?",
+                    image: "img/level3/will_sink.png",
                     correct: true
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
-                }
-            }
-        ]
-    },
-    {
-        name: "Chapitre 4",
-        description: "56788",
-        thumbnail: "img/thumb_ch2.png",
-        steps: [
-            {
-                type: 'truefalse',
-                data:
-                {
-                    question: "Faux",
-                    image: "img/eleven_portal.png",
-                    correct: false
                 }
             }
         ]

@@ -42,7 +42,7 @@ class LinkModule {
                     </div>
                 </div>
 
-                <button class="validate-btn" onclick="activeGame.validate()">Terminer</button>
+                <button class="validate-btn st-btn-main" onclick="activeGame.validate()">Terminer</button>
             </div>
         `;
     }

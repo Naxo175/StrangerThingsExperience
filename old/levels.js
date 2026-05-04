@@ -10,7 +10,7 @@ const ST_LEVELS = {
                 correct: 1
             },
             {
-                question: "Quel est l'aliment préféré d'Eleven qu'elle vole au supermarché ?",
+                question: "Quel est l'aliment préféré d'Onze qu'elle vole au supermarché ?",
                 image: "img/quiz/eggos.jpg",
                 answers: ["Des frites", "Des gaufres Eggo", "Des donuts"],
                 correct: 1

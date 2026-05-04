@@ -8,8 +8,7 @@
 <body>
     <div id="intro-overlay">
         <div class="intro-content">
-            <p class="intro-text">CETTE EXPÉRIENCE EST OPTIMISÉE AVEC DES ÉCOUTEURS</p>
-            <button id="ready-btn" class="st-btn-main">JE SUIS PRÊT</button>
+            <button id="ready-btn" class="st-btn-main">LANCER L'EXPÉRIENCE</button>
         </div>
     </div>
 
@@ -41,6 +40,8 @@
     <script src="trueFalseModule.js"></script>
     <script src="listModule.js"></script>
     <script src="lightModule.js"></script>
+    <script src="spotModule.js"></script>
+    
     <script src="levels.js"></script>
     <script src="gameEngine.js"></script>
 
@@ -48,62 +49,6 @@
     <script src="script.js"></script>
 
     
-    <style>
-        
-
-        /* Zone du milieu */
-        
-
-        .link-pair-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 10px;
-            cursor: pointer; /* Indique que c'est cliquable */
-            transition: transform 0.2s;
-        }
-
-        .link-pair-row:hover {
-            transform: scale(0.95); /* Effet de clic/rétractation */
-        }
-
-        .link-pair-row:hover .link-item.used {
-            border-color: #ffffff;
-            background: rgba(255, 0, 0, 0.4);
-            text-decoration: line-through; /* Optionnel : barre le texte pour l'effet "supprimer" */
-        }
-
-
-        .link-item {
-            padding: 12px;
-            border: 1px solid #ff0000;
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.2s;
-        }
-
-        .link-item.selected {
-            background: rgba(255, 0, 0, 0.5);
-            box-shadow: 0 0 10px #ff0000;
-        }
-
-        .link-item.hidden {
-            visibility: hidden; /* Garde l'espace mais cache l'élément */
-            pointer-events: none;
-        }
-
-        .link-item.used {
-            cursor: default;
-            border-style: double;
-            background: rgba(255, 0, 0, 0.2);
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    
 </body>
 </html>

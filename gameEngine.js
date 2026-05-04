@@ -39,7 +39,7 @@ class GameEngine {
                     ${!isUnlocked ? '<div class="lock-icon">🔒</div>' : ''}
                 </div>
                 <div class="level-info">
-                    <h3>${level.name}</h3>
+                    <h3>${isUnlocked ? level.name : "?????"}</h3>
                     <p>${isUnlocked ? level.description : "Terminez le chapitre précédent pour débloquer"}</p>
                 </div>
             `;
@@ -76,11 +76,13 @@ class GameEngine {
         } else if (step.type === 'link') {
             activeGame = new LinkModule(step.data, onComplete, onError);
         } else if (step.type === 'truefalse') {
-                activeGame = new TrueFalseModule(step.data, onComplete, onError);
+            activeGame = new TrueFalseModule(step.data, onComplete, onError);
         } else if (step.type === 'list') {
             activeGame = new ListModule(step.data, onComplete, onError);
         } else if (step.type === 'light') {
             activeGame = new LightModule(step.data, onComplete, onError);
+        } else if (step.type === 'spot') {
+            activeGame = new SpotModule(step.data, onComplete, onError);
         }
         
         
@@ -115,7 +117,7 @@ class GameEngine {
             }
 
             this.container.innerHTML = `
-                <div class="quiz-result">
+                <div class="level-finished">
                     <h2>CHAPITRE TERMINÉ</h2>
                     <button class="st-btn-main" onclick="engine.showStep('levels')">CONTINUER</button>
                 </div>
@@ -149,7 +151,7 @@ class GameEngine {
 
     gameOver() {
         this.container.innerHTML = `
-            <div class="quiz-result">
+            <div class="level-finished">
                 <h2 style="color: var(--st-red); font-size: 3rem;">GAME OVER</h2>
                 <div style="display:flex; gap:20px; margin-top:30px;">
                     <button class="st-btn-main" onclick="engine.startLevel(${this.currentLevelIdx})">RÉESSAYER</button>

@@ -3,7 +3,7 @@ class ListModule {
         this.config = config; // { title, answers: [] }
         this.onComplete = onComplete;
         this.onError = onError;
-        this.container = null; 
+        this.container = document.getElementById('level-container');; 
         this.foundAnswers = [];
     }
 
@@ -17,10 +17,6 @@ class ListModule {
                 <h2 class="st-title">${this.config.title}</h2>
                 
                 <input type="text" id="list-input" placeholder="Entrée pour valider" autocomplete="off">
-                
-                <div class="list-stats">
-                    Score : <span id="list-score">0</span> / ${this.config.answers.length}
-                </div>
 
                 <div class="answers-grid" id="answers-grid">
                     ${this.config.answers.map(() => `<div class="list-answer-slot">?</div>`).join('')}
@@ -75,6 +71,5 @@ class ListModule {
             slots[i].innerText = ans;
             slots[i].classList.add('revealed');
         });
-        document.getElementById('list-score').innerText = this.foundAnswers.length;
     }
 }
