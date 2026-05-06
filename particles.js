@@ -8,9 +8,9 @@ class Particle {
     reset() {
         this.x = Math.random() * this.canvasWidth;
         this.y = Math.random() * this.canvasHeight;
-        this.size = Math.random() * 2 + 0.5; // Taille entre 0.5 et 2.5px
-        this.speedX = Math.random() * 0.5 - 0.25; // Dérive latérale légère
-        this.speedY = Math.random() * 0.4 + 0.1;  // Descente lente
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = Math.random() * 0.5 - 0.25;
+        this.speedY = Math.random() * 0.4 + 0.1;
         this.opacity = Math.random() * 0.5 + 0.2;
     }
 
@@ -29,7 +29,7 @@ class Particle {
     }
 
     draw(ctx) {
-        ctx.fillStyle = `rgba(200, 220, 255, ${this.opacity})`; // Blanc bleuté
+        ctx.fillStyle = `rgba(200, 220, 255, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -64,6 +64,5 @@ function animate() {
 // Redimensionner si la fenêtre change
 window.addEventListener('resize', initParticles);
 
-// Lancement
 initParticles();
 animate();

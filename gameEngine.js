@@ -14,7 +14,6 @@ class GameEngine {
     init() {
         this.renderLevelsGrid();
         
-        // Liaison du bouton "Démarrer" vers le sélecteur
         document.getElementById('start-btn').onclick = () => this.showStep('levels');
     }
 

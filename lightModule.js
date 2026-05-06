@@ -10,10 +10,9 @@ class LightModule {
     init() {
         this.render();
         
-        // On écoute une seule fois pour toute la durée de vie du module
         const input = document.getElementById('light-input');
         input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !this.isDisplaying) { // On vérifie qu'on n'est pas en train d'afficher
+            if (e.key === 'Enter' && !this.isDisplaying) {
                 this.handleGuess(e.target.value);
             }
         });
